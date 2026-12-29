@@ -2,7 +2,8 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuthstore } from "../store/Authsotre";
 
 const link = [{ titel: "Home", link: "/" },
-{ titel: "Product", link: "/product" }
+{ titel: "Product", link: "/product" },
+{ titel: "Profile", link: "/profile" }
 ]
 
 export default function Appnav() {
