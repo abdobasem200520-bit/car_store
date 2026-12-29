@@ -29,48 +29,49 @@ export default function Register() {
     return (
         <>
             <Appnav />
-            <form onSubmit={submit} className="w-[90%] max-w-md m-auto mt-10 mb-16">
-                <fieldset className="fieldset bg-base-200 border-base-300 rounded-box border p-6">
-                    <legend className="fieldset-legend">Register</legend>
+            <form onSubmit={submit} className="container-app max-w-md py-14">
+                <fieldset className="card-app p-7">
+                    <p className="eyebrow">Account</p>
+                    <h1 className="section-title mt-2 mb-6">Create account</h1>
 
-                    <label className="label" htmlFor="register-name">Name</label>
+                    <label className="mb-1.5 block text-[13px] font-semibold text-[#959595]" htmlFor="register-name">Name</label>
                     <input
                         id="register-name"
                         type="text"
                         required
-                        className="input w-full"
+                        className="input-app"
                         placeholder="Your name"
                         value={form.name}
                         onChange={(event) => setForm({ ...form, name: event.target.value })} />
 
-                    <label className="label" htmlFor="register-email">Email</label>
+                    <label className="mt-4 mb-1.5 block text-[13px] font-semibold text-[#959595]" htmlFor="register-email">Email</label>
                     <input
                         id="register-email"
                         type="email"
                         required
-                        className="input w-full"
+                        className="input-app"
                         placeholder="you@example.com"
                         value={form.email}
                         onChange={(event) => setForm({ ...form, email: event.target.value })} />
 
-                    <label className="label" htmlFor="register-password">Password</label>
+                    <label className="mt-4 mb-1.5 block text-[13px] font-semibold text-[#959595]" htmlFor="register-password">Password</label>
                     <input
                         id="register-password"
                         type="password"
                         required
-                        className="input w-full"
+                        className="input-app"
                         placeholder="At least 6 characters"
                         value={form.password}
                         onChange={(event) => setForm({ ...form, password: event.target.value })} />
 
-                    {error && <p className="text-error text-sm mt-3">{error}</p>}
+                    {error && <p className="mt-3 text-sm font-semibold text-red-600">{error}</p>}
 
-                    <button type="submit" className="btn btn-primary mt-5" disabled={busy}>
+                    <button type="submit" className="btn-app mt-6 w-full" disabled={busy}>
                         {busy ? "Creating account..." : "Create account"}
                     </button>
 
-                    <p className="text-sm mt-4 opacity-80">
-                        Already have an account? <Link to="/login" className="link link-hover">Login</Link>
+                    <p className="mt-5 text-sm text-[#959595]">
+                        Already have an account? <Link to="/login" className="font-semibold text-[#fd6f00] hover:text-[#141414]">Login</Link>
                     </p>
                 </fieldset>
             </form>
