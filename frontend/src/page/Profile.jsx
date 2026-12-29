@@ -41,7 +41,7 @@ export default function Profile() {
                     <div className="p-7">
                         <div className="flex items-center gap-4">
                             <div className="avatar avatar-placeholder">
-                                <div className="w-16 rounded-full bg-[#C5A059] text-white">
+                                <div className="w-16 rounded-full bg-[#262626] text-[#fd6f00] ring-1 ring-[#2a2a2a]">
                                     <span className="text-[22px]">{initials || "BC"}</span>
                                 </div>
                             </div>
@@ -68,8 +68,9 @@ export default function Profile() {
                             </div>
                         </div>
 
-                        <div className="mt-6 text-sm text-[#959595]">
-                            <p><span className="font-semibold text-[#141414]">Member since:</span> {memberSince}</p>
+                        <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[#2a2a2a] pt-5">
+                            <p className="text-[13px] font-bold uppercase tracking-[0.14em] text-[#707070]">Member since</p>
+                            <p className="text-[15px] font-semibold text-[#dfdfdf]">{memberSince}</p>
                         </div>
 
                         <h2 className="mt-8 text-[18px] font-bold">Your orders</h2>
