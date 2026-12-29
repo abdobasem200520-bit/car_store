@@ -2,9 +2,10 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuthstore } from "../store/Authsotre";
 import { useCartstore } from "../store/CartStore";
 
-const link = [{ titel: "Home", link: "/" },
-{ titel: "Cars", link: "/product" },
-{ titel: "Profile", link: "/profile" }
+const link = [
+    { titel: "Home", link: "/" },
+    { titel: "Cars", link: "/product" },
+    { titel: "Profile", link: "/profile" },
 ]
 
 export default function Appnav() {
@@ -16,43 +17,46 @@ export default function Appnav() {
         navgite("/")
     }
     const location = useLocation();
+
     return (
-        <header className="bg-[#10233f] text-white shadow-lg">
-            <div className="flex flex-wrap items-center justify-between gap-3 w-[90%] max-w-6xl m-auto py-4">
-                <div className="flex flex-wrap items-center gap-4 sm:gap-8">
-                    <Link to="/" className="text-[20px] sm:text-[23px] font-semibold uppercase tracking-wide">
-                        Basuniny <span className="text-[#e2a23c]">Car</span>
+        <header className="bg-[#14213a] text-white shadow-lg sticky top-0 z-30">
+            <div className="container-app flex flex-wrap items-center justify-between gap-3 py-4">
+                <div className="flex flex-wrap items-center gap-5">
+                    <Link to="/" className="text-[19px] sm:text-[22px] font-extrabold uppercase tracking-wide">
+                        Basuniny <span className="text-[#e0a03c]">Car</span>
                     </Link>
-                    <nav className="flex flex-wrap items-center gap-1 sm:gap-2">
-                        {
-                            link.map((item) => (
-                                <Link
-                                    key={item.link}
-                                    to={item.link}
-                                    className={`px-3 py-2 rounded-lg text-[15px] sm:text-[16px] transition-colors ${location.pathname === item.link ? "bg-[#e2a23c] text-[#10233f] font-semibold" : "text-white/80 hover:text-white hover:bg-white/10"}`}>
-                                    {item.titel}
-                                </Link>
-                            ))
-                        }
+                    <nav className="flex flex-wrap items-center gap-1">
+                        {link.map((item) => (
+                            <Link
+                                key={item.link}
+                                to={item.link}
+                                className={`nav-link ${location.pathname === item.link ? "nav-link-active" : ""}`}>
+                                {item.titel}
+                            </Link>
+                        ))}
                     </nav>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
-                    <Link to="/cart" className="btn btn-sm sm:btn-md btn-primary">
+                    <Link to="/cart" className="btn-app btn-nav">
                         Cart
-                        {items.length > 0 && <span className="badge badge-sm bg-[#10233f] text-white border-0 ml-1">{items.length}</span>}
+                        {items.length > 0 && (
+                            <span className="ml-1 rounded-full bg-[#14213a] px-2 py-0.5 text-[11px] font-bold text-white">{items.length}</span>
+                        )}
                     </Link>
                     {isAuth ? (
                         <>
-                            <Link to="/profile" className="btn btn-sm sm:btn-md btn-outline border-[#e2a23c] text-[#e2a23c] hover:bg-[#e2a23c] hover:text-[#10233f] hover:border-[#e2a23c]">
+                            <Link to="/profile" className="btn-app btn-nav btn-nav-outline">
                                 {user ? user.name.split(" ")[0] : "Account"}
                             </Link>
-                            <button type="button" className="btn btn-sm sm:btn-md btn-ghost text-white/80 hover:text-white" onClick={log}>Log out</button>
+                            <button type="button" onClick={log} className="text-sm font-semibold text-white/70 hover:text-white">
+                                Log out
+                            </button>
                         </>
                     ) : (
                         <>
-                            <Link to="/login" className="btn btn-sm sm:btn-md btn-primary">Login</Link>
-                            <Link to="/register" className="btn btn-sm sm:btn-md btn-outline border-[#e2a23c] text-[#e2a23c] hover:bg-[#e2a23c] hover:text-[#10233f] hover:border-[#e2a23c]">Register</Link>
+                            <Link to="/login" className="btn-app btn-nav">Login</Link>
+                            <Link to="/register" className="btn-app btn-nav btn-nav-outline">Register</Link>
                         </>
                     )}
                 </div>
