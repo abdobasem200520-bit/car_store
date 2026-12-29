@@ -1,13 +1,13 @@
-
 import { create } from "zustand";
+import { currentUser, logoutUser } from "../lib/auth";
 
 export const useAuthstore = create((set) => ({
-    tokan: null,
-    isAuth: false,
+    user: currentUser(),
+    isAuth: Boolean(currentUser()),
 
-    login: (tokan, isAuth) => set(() => ({
-        tokan: tokan,
-        isAuth: isAuth
-    })),
-    logout: () => set(() => ({ tokan: null, isauthenicated: false }))
+    setUser: (user) => set(() => ({ user, isAuth: Boolean(user) })),
+    logout: () => {
+        logoutUser();
+        set(() => ({ user: null, isAuth: false }));
+    },
 }));
