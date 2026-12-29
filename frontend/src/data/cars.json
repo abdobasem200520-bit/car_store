@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "make": "BMW",
+    "model": "3 Series 330i",
+    "year": 2021,
+    "price": 28900,
+    "category": "Sedan",
+    "description": "Balanced sport sedan with rear-wheel drive and a smooth turbocharged engine. Comfortable enough for a daily commute, sharp enough for a weekend road.",
+    "specs": ["2.0L turbo", "8-speed automatic", "61,000 km"],
+    "image": "cars/bmw-330i.jpg"
+  },
+  {
+    "id": 2,
+    "make": "Mercedes-Benz",
+    "model": "C-Class C200 Coupe",
+    "year": 2021,
+    "price": 34500,
+    "category": "Coupe",
+    "description": "Quiet, comfortable coupe with a refined cabin and effortless cruising manners. The kind of car that makes a long drive feel short.",
+    "specs": ["1.5L turbo + EQ Boost", "9-speed automatic", "48,000 km"],
+    "image": "cars/merc-c200.jpg"
+  },
+  {
+    "id": 3,
+    "make": "Toyota",
+    "model": "Corolla",
+    "year": 2020,
+    "price": 18900,
+    "category": "Sedan",
+    "description": "The dependable daily driver. Cheap to run, easy to park, and it holds its value better than almost anything else in its class.",
+    "specs": ["1.8L petrol", "CVT automatic", "72,000 km"],
+    "image": "cars/corolla.jpg"
+  },
+  {
+    "id": 4,
+    "make": "Hyundai",
+    "model": "Tucson",
+    "year": 2022,
+    "price": 26400,
+    "category": "SUV",
+    "description": "Modern family SUV with a bold front end and a generous equipment list. Roomy in the back and quiet at highway speed.",
+    "specs": ["1.6L turbo", "All-wheel drive", "39,000 km"],
+    "image": "cars/tucson.jpg"
+  },
+  {
+    "id": 5,
+    "make": "Jeep",
+    "model": "Grand Cherokee",
+    "year": 2020,
+    "price": 29700,
+    "category": "SUV",
+    "description": "A capable off-roader that stays comfortable on long highway runs. Ground clearance and a real four-wheel-drive system underneath.",
+    "specs": ["3.6L V6", "4x4", "85,000 km"],
+    "image": "cars/grand-cherokee.jpg"
+  },
+  {
+    "id": 6,
+    "make": "Porsche",
+    "model": "911 GT3",
+    "year": 2019,
+    "price": 168000,
+    "category": "Sports",
+    "description": "Naturally aspirated track car with a screaming flat-six and a fixed rear wing. Not subtle, not meant to be.",
+    "specs": ["4.0L flat-six", "7-speed PDK", "24,000 km"],
+    "image": "cars/porsche-911.jpg"
+  },
+  {
+    "id": 7,
+    "make": "Ford",
+    "model": "Mustang GT",
+    "year": 2021,
+    "price": 37500,
+    "category": "Sports",
+    "description": "Five-litre V8 muscle coupe, loud and rear-driven, with a proper manual gearbox and enough torque to spin the tyres in third.",
+    "specs": ["5.0L V8", "6-speed manual", "31,000 km"],
+    "image": "cars/mustang-gt.jpg"
+  },
+  {
+    "id": 8,
+    "make": "Volkswagen",
+    "model": "Golf GTI",
+    "year": 2020,
+    "price": 21800,
+    "category": "Hatchback",
+    "description": "The original hot hatch: quick, practical and easy to live with. Fits four adults and still puts a smile on your face.",
+    "specs": ["2.0L turbo", "7-speed DSG", "58,000 km"],
+    "image": "cars/golf-gti.jpg"
+  }
+]
