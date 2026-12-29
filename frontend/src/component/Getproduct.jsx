@@ -1,40 +1,29 @@
-import axios from "axios";
-import { useEffect, useState } from "react"
-
+import { getCars, mediaUrl, formatPrice } from "../api"
 
 export default function Getproduct() {
-    const [products, setproducts] = useState([]);
-    useEffect(() => {
-        try {
-            const getproduct = async () => {
-                const reso = await axios.get("http://localhost:1337/api/cars?populate=*")
-                console.log(reso.data.data)
-                setproducts(reso.data.data)
-            }
-            getproduct();
-        } catch (error) {
-            console.log(error)
+    const cars = getCars();
 
-        }
-
-    }, [])
     return (
         <>
-
-            <div className="container grid gap-3 w-[90%] m-auto mt-4 grid-cols-3">
+            <div className="container grid gap-5 w-[90%] m-auto mt-6 mb-10 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
                 {
-                    products.map((product) => (
-                        <div className="card bg-base-100 w-96 shadow-sm">
-                            <figure >
+                    cars.map((car) => (
+                        <div key={car.id} className="card bg-base-100 shadow-sm h-full">
+                            <figure>
                                 <img
-                                    src={`http://localhost:1337${product.car_img[0].url}  `}
-                                    alt="Shoes" />
+                                    src={mediaUrl(car.image)}
+                                    alt={`${car.make} ${car.model}`}
+                                    className="w-full aspect-[3/2] object-cover" />
                             </figure>
                             <div className="card-body">
-                                <h2 className="card-title">{product.car_name}</h2>
-                                <p>{product.car_discaration}</p>
-                                <p className="text-[20px]">{product.car_price}</p>
-                                <div className="card-actions justify-end">
+                                <div className="flex items-start justify-between gap-3">
+                                    <h2 className="card-title">{car.make} {car.model}</h2>
+                                    <span className="badge badge-outline">{car.category}</span>
+                                </div>
+                                <p className="text-sm opacity-70">{car.year} · {car.specs.join(" · ")}</p>
+                                <p>{car.description}</p>
+                                <p className="text-[20px] font-semibold">{formatPrice(car.price)}</p>
+                                <div className="card-actions justify-end mt-auto">
                                     <button className="btn btn-primary">Buy Now</button>
                                 </div>
                             </div>
