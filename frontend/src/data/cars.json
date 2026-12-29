@@ -7,7 +7,11 @@
     "price": 28900,
     "category": "Sedan",
     "description": "Balanced sport sedan with rear-wheel drive and a smooth turbocharged engine. Comfortable enough for a daily commute, sharp enough for a weekend road.",
-    "specs": ["2.0L turbo", "8-speed automatic", "61,000 km"],
+    "specs": [
+      "2.0L turbo",
+      "8-speed automatic",
+      "61,000 km"
+    ],
     "image": "cars/bmw-330i.jpg"
   },
   {
@@ -18,7 +22,11 @@
     "price": 34500,
     "category": "Coupe",
     "description": "Quiet, comfortable coupe with a refined cabin and effortless cruising manners. The kind of car that makes a long drive feel short.",
-    "specs": ["1.5L turbo + EQ Boost", "9-speed automatic", "48,000 km"],
+    "specs": [
+      "1.5L turbo + EQ Boost",
+      "9-speed automatic",
+      "48,000 km"
+    ],
     "image": "cars/merc-c200.jpg"
   },
   {
@@ -29,7 +37,11 @@
     "price": 18900,
     "category": "Sedan",
     "description": "The dependable daily driver. Cheap to run, easy to park, and it holds its value better than almost anything else in its class.",
-    "specs": ["1.8L petrol", "CVT automatic", "72,000 km"],
+    "specs": [
+      "1.8L petrol",
+      "CVT automatic",
+      "72,000 km"
+    ],
     "image": "cars/corolla.jpg"
   },
   {
@@ -40,7 +52,11 @@
     "price": 26400,
     "category": "SUV",
     "description": "Modern family SUV with a bold front end and a generous equipment list. Roomy in the back and quiet at highway speed.",
-    "specs": ["1.6L turbo", "All-wheel drive", "39,000 km"],
+    "specs": [
+      "1.6L turbo",
+      "All-wheel drive",
+      "39,000 km"
+    ],
     "image": "cars/tucson.jpg"
   },
   {
@@ -51,7 +67,11 @@
     "price": 29700,
     "category": "SUV",
     "description": "A capable off-roader that stays comfortable on long highway runs. Ground clearance and a real four-wheel-drive system underneath.",
-    "specs": ["3.6L V6", "4x4", "85,000 km"],
+    "specs": [
+      "3.6L V6",
+      "4x4",
+      "85,000 km"
+    ],
     "image": "cars/grand-cherokee.jpg"
   },
   {
@@ -62,7 +82,11 @@
     "price": 168000,
     "category": "Sports",
     "description": "Naturally aspirated track car with a screaming flat-six and a fixed rear wing. Not subtle, not meant to be.",
-    "specs": ["4.0L flat-six", "7-speed PDK", "24,000 km"],
+    "specs": [
+      "4.0L flat-six",
+      "7-speed PDK",
+      "24,000 km"
+    ],
     "image": "cars/porsche-911.jpg"
   },
   {
@@ -73,7 +97,11 @@
     "price": 37500,
     "category": "Sports",
     "description": "Five-litre V8 muscle coupe, loud and rear-driven, with a proper manual gearbox and enough torque to spin the tyres in third.",
-    "specs": ["5.0L V8", "6-speed manual", "31,000 km"],
+    "specs": [
+      "5.0L V8",
+      "6-speed manual",
+      "31,000 km"
+    ],
     "image": "cars/mustang-gt.jpg"
   },
   {
@@ -84,7 +112,341 @@
     "price": 21800,
     "category": "Hatchback",
     "description": "The original hot hatch: quick, practical and easy to live with. Fits four adults and still puts a smile on your face.",
-    "specs": ["2.0L turbo", "7-speed DSG", "58,000 km"],
+    "specs": [
+      "2.0L turbo",
+      "7-speed DSG",
+      "58,000 km"
+    ],
     "image": "cars/golf-gti.jpg"
+  },
+  {
+    "id": 9,
+    "make": "Honda",
+    "model": "Civic",
+    "year": 2021,
+    "price": 22400,
+    "category": "Sedan",
+    "description": "Sharp handling and a willing turbo engine in a compact body. One of the few small sedans that is still fun to drive.",
+    "specs": [
+      "1.5L turbo",
+      "CVT automatic",
+      "44,000 km"
+    ],
+    "image": "cars/honda-civic.jpg"
+  },
+  {
+    "id": 10,
+    "make": "Nissan",
+    "model": "Altima",
+    "year": 2020,
+    "price": 20900,
+    "category": "Sedan",
+    "description": "Comfortable mid-size sedan with soft seats and a big boot. Built for long commutes rather than back roads.",
+    "specs": [
+      "2.5L four-cylinder",
+      "CVT automatic",
+      "67,000 km"
+    ],
+    "image": "cars/nissan-altima.jpg"
+  },
+  {
+    "id": 11,
+    "make": "Kia",
+    "model": "Sportage",
+    "year": 2021,
+    "price": 24800,
+    "category": "SUV",
+    "description": "Practical compact SUV with a long warranty history and a cabin that feels more expensive than the price suggests.",
+    "specs": [
+      "1.6L turbo",
+      "All-wheel drive",
+      "52,000 km"
+    ],
+    "image": "cars/kia-sportage.jpg"
+  },
+  {
+    "id": 12,
+    "make": "Toyota",
+    "model": "RAV4",
+    "year": 2020,
+    "price": 28300,
+    "category": "SUV",
+    "description": "The default family SUV for a reason: reliable, roomy and cheap to keep. Hybrid-level fuel economy without the plug.",
+    "specs": [
+      "2.5L four-cylinder",
+      "All-wheel drive",
+      "48,000 km"
+    ],
+    "image": "cars/toyota-rav4.jpg"
+  },
+  {
+    "id": 13,
+    "make": "Mazda",
+    "model": "CX-50",
+    "year": 2021,
+    "price": 28900,
+    "category": "SUV",
+    "description": "Sharper looking than most of its rivals, with a well-finished interior and steering that actually talks back.",
+    "specs": [
+      "2.5L four-cylinder",
+      "6-speed automatic",
+      "36,000 km"
+    ],
+    "image": "cars/mazda-cx50.jpg"
+  },
+  {
+    "id": 14,
+    "make": "Ford",
+    "model": "F-150",
+    "year": 2019,
+    "price": 34900,
+    "category": "Pickup",
+    "description": "Full-size work truck that doubles as a family car. Big bed, big towing number, and a cabin you can sit in all day.",
+    "specs": [
+      "3.5L EcoBoost V6",
+      "4x4",
+      "96,000 km"
+    ],
+    "image": "cars/ford-f150.jpg"
+  },
+  {
+    "id": 15,
+    "make": "Chevrolet",
+    "model": "Silverado",
+    "year": 2020,
+    "price": 36200,
+    "category": "Pickup",
+    "description": "Heavy-duty pickup with a torquey V8 and a bed wide enough for real work. Thirsty, but it earns it.",
+    "specs": [
+      "5.3L V8",
+      "4x4",
+      "78,000 km"
+    ],
+    "image": "cars/chevrolet-silverado.jpg"
+  },
+  {
+    "id": 16,
+    "make": "Tesla",
+    "model": "Model 3",
+    "year": 2021,
+    "price": 31500,
+    "category": "Electric",
+    "description": "Quiet, quick and cheap to run. No oil changes, no petrol stops, and software that keeps improving after you buy it.",
+    "specs": [
+      "Long Range AWD",
+      "0-100 km/h in 4.4s",
+      "54,000 km"
+    ],
+    "image": "cars/tesla-model3.jpg"
+  },
+  {
+    "id": 17,
+    "make": "Polestar",
+    "model": "2",
+    "year": 2022,
+    "price": 29900,
+    "category": "Electric",
+    "description": "Understated electric fastback with a clean cabin and Google built into the dash. The quiet alternative to a Model 3.",
+    "specs": [
+      "Single motor",
+      "78 kWh battery",
+      "41,000 km"
+    ],
+    "image": "cars/polestar-2.jpg"
+  },
+  {
+    "id": 18,
+    "make": "Audi",
+    "model": "A4",
+    "year": 2020,
+    "price": 33600,
+    "category": "Sedan",
+    "description": "Well-built compact executive sedan. The cabin is the best part: quiet, solid and finished properly.",
+    "specs": [
+      "2.0L TFSI",
+      "7-speed S tronic",
+      "63,000 km"
+    ],
+    "image": "cars/audi-a4.jpg"
+  },
+  {
+    "id": 19,
+    "make": "BMW",
+    "model": "X5",
+    "year": 2019,
+    "price": 42800,
+    "category": "SUV",
+    "description": "Big, quick and surprisingly agile for its size. A luxury SUV that still drives like a BMW should.",
+    "specs": [
+      "3.0L turbo straight-six",
+      "xDrive AWD",
+      "71,000 km"
+    ],
+    "image": "cars/bmw-x5.jpg"
+  },
+  {
+    "id": 20,
+    "make": "Mercedes-Benz",
+    "model": "GLC",
+    "year": 2020,
+    "price": 39500,
+    "category": "SUV",
+    "description": "The comfortable one. Soft ride, calm cabin and enough space for a family plus luggage.",
+    "specs": [
+      "2.0L turbo",
+      "4MATIC AWD",
+      "59,000 km"
+    ],
+    "image": "cars/mercedes-glc.jpg"
+  },
+  {
+    "id": 21,
+    "make": "Volkswagen",
+    "model": "Passat",
+    "year": 2019,
+    "price": 19700,
+    "category": "Sedan",
+    "description": "Plain but genuinely good at the job: roomy, quiet and cheap to service. Estate body swallows a lot of luggage.",
+    "specs": [
+      "2.0L TDI",
+      "7-speed DSG",
+      "88,000 km"
+    ],
+    "image": "cars/vw-passat.jpg"
+  },
+  {
+    "id": 22,
+    "make": "Subaru",
+    "model": "WRX STI",
+    "year": 2014,
+    "price": 24500,
+    "category": "Sports",
+    "description": "Rally-bred turbo flat-four with a big wing and permanent all-wheel drive. Harsh ride, huge grip, a modern classic.",
+    "specs": [
+      "2.5L turbo flat-four",
+      "6-speed manual",
+      "112,000 km"
+    ],
+    "image": "cars/subaru-wrx.jpg"
+  },
+  {
+    "id": 23,
+    "make": "Mini",
+    "model": "Cooper S",
+    "year": 2019,
+    "price": 21300,
+    "category": "Hatchback",
+    "description": "Small, quick and full of character. The supercharger-less turbo four still makes it feel faster than it is.",
+    "specs": [
+      "2.0L turbo",
+      "7-speed DCT",
+      "46,000 km"
+    ],
+    "image": "cars/mini-cooper.jpg"
+  },
+  {
+    "id": 24,
+    "make": "Audi",
+    "model": "TT",
+    "year": 2018,
+    "price": 32900,
+    "category": "Coupe",
+    "description": "Compact sports coupe with a virtual cockpit and a shape that still looks modern a decade on.",
+    "specs": [
+      "2.0L TFSI",
+      "6-speed S tronic",
+      "57,000 km"
+    ],
+    "image": "cars/audi-tt.jpg"
+  },
+  {
+    "id": 25,
+    "make": "Chevrolet",
+    "model": "Camaro SS",
+    "year": 2019,
+    "price": 33400,
+    "category": "Sports",
+    "description": "Six-litre V8 up front, rear-wheel drive at the back, and a soundtrack that never gets old.",
+    "specs": [
+      "6.2L V8",
+      "8-speed automatic",
+      "38,000 km"
+    ],
+    "image": "cars/chevrolet-camaro.jpg"
+  },
+  {
+    "id": 26,
+    "make": "Dodge",
+    "model": "Challenger R/T",
+    "year": 2020,
+    "price": 35800,
+    "category": "Sports",
+    "description": "Old-school muscle: big V8, wide body and a cabin you can actually fit people in. Not subtle in any way.",
+    "specs": [
+      "5.7L HEMI V8",
+      "6-speed automatic",
+      "34,000 km"
+    ],
+    "image": "cars/dodge-challenger.jpg"
+  },
+  {
+    "id": 27,
+    "make": "Toyota",
+    "model": "Hilux",
+    "year": 2020,
+    "price": 29900,
+    "category": "Pickup",
+    "description": "The truck half the world uses for work. Unbreakable reputation, decent comfort on the road.",
+    "specs": [
+      "2.8L diesel",
+      "4x4",
+      "104,000 km"
+    ],
+    "image": "cars/toyota-hilux.jpg"
+  },
+  {
+    "id": 28,
+    "make": "Hyundai",
+    "model": "Elantra",
+    "year": 2021,
+    "price": 18600,
+    "category": "Sedan",
+    "description": "Good value compact sedan with sharp styling and a long equipment list for the money.",
+    "specs": [
+      "2.0L four-cylinder",
+      "CVT automatic",
+      "51,000 km"
+    ],
+    "image": "cars/hyundai-elantra.jpg"
+  },
+  {
+    "id": 29,
+    "make": "Kia",
+    "model": "Seltos",
+    "year": 2021,
+    "price": 21900,
+    "category": "SUV",
+    "description": "Boxy small SUV with a lot of usable space and a cabin that punches above its price.",
+    "specs": [
+      "1.6L turbo",
+      "All-wheel drive",
+      "43,000 km"
+    ],
+    "image": "cars/kia-seltos.jpg"
+  },
+  {
+    "id": 30,
+    "make": "BMW",
+    "model": "M4",
+    "year": 2019,
+    "price": 56700,
+    "category": "Sports",
+    "description": "Turbo straight-six coupe with a wide body and a chassis that rewards a driver who knows what they are doing.",
+    "specs": [
+      "3.0L twin-turbo six",
+      "7-speed DCT",
+      "42,000 km"
+    ],
+    "image": "cars/bmw-m4.jpg"
   }
 ]
