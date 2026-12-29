@@ -19,11 +19,11 @@ export default function Appnav() {
     const location = useLocation();
 
     return (
-        <header className="bg-[#14213a] text-white shadow-lg sticky top-0 z-30">
+        <header className="bg-[#1a1a1a] text-white shadow-lg sticky top-0 z-30">
             <div className="container-app flex flex-wrap items-center justify-between gap-3 py-4">
                 <div className="flex flex-wrap items-center gap-5">
                     <Link to="/" className="text-[19px] sm:text-[22px] font-extrabold uppercase tracking-wide">
-                        Basuniny <span className="text-[#e0a03c]">Car</span>
+                        Basuniny <span className="text-[#fd6f00]">Car</span>
                     </Link>
                     <nav className="flex flex-wrap items-center gap-1">
                         {link.map((item) => (
@@ -41,7 +41,7 @@ export default function Appnav() {
                     <Link to="/cart" className="btn-app btn-nav">
                         Cart
                         {items.length > 0 && (
-                            <span className="ml-1 rounded-full bg-[#14213a] px-2 py-0.5 text-[11px] font-bold text-white">{items.length}</span>
+                            <span className="ml-1 rounded-full bg-[#1a1a1a] px-2 py-0.5 text-[11px] font-bold text-white">{items.length}</span>
                         )}
                     </Link>
                     {isAuth ? (
