@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react"
 import { useNavigate, useSearchParams } from "react-router-dom"
-import { useCartstore } from "../store/CartStore"
 import { getCars, mediaUrl, formatPrice } from "../api"
+import { useCartstore } from "../store/CartStore"
 
 const PAGE_SIZE = 9;
 
@@ -48,74 +48,79 @@ export default function Getproduct() {
 
     return (
         <>
-            <div className="container w-[90%] m-auto mt-6">
-                <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+            <div className="container-app mt-12">
+                <p className="eyebrow">Catalogue</p>
+                <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
+                    <h1 className="section-title">All cars</h1>
+                    <p className="text-sm font-semibold text-[#959595]">
+                        {filtered.length === cars.length ? `${cars.length} cars` : `${filtered.length} of ${cars.length} cars`}
+                    </p>
+                </div>
+                <div className="rule"></div>
+
+                <div className="mt-7">
                     <input
                         type="search"
                         value={query}
                         onChange={(event) => { setQuery(event.target.value); setPage(1); }}
                         placeholder="Search by make, model, year or keyword"
                         aria-label="Search cars"
-                        className="input input-bordered w-full md:max-w-sm" />
-                    <p className="text-sm opacity-70">
-                        {filtered.length === cars.length
-                            ? `${cars.length} cars`
-                            : `${filtered.length} of ${cars.length} cars`}
-                    </p>
+                        className="input-app md:max-w-md" />
                 </div>
 
-                <div className="flex flex-wrap gap-2 mt-4">
+                <div className="mt-5 flex flex-wrap gap-2">
                     {categories.map((item) => (
                         <button
                             key={item}
                             type="button"
                             onClick={() => pickCategory(item)}
-                            className={`btn btn-sm ${category === item ? "btn-primary" : "btn-outline"}`}>
+                            className={`chip ${category === item ? "chip-active" : ""}`}>
                             {item}
                         </button>
                     ))}
                 </div>
             </div>
 
-            <div className="container grid gap-4 w-[90%] m-auto mt-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {
-                    visible.map((car) => (
-                        <div key={car.id} className="card bg-base-100 shadow-sm h-full">
-                            <figure>
-                                <img
-                                    src={mediaUrl(car.image)}
-                                    alt={`${car.make} ${car.model}`}
-                                    className="w-full aspect-[3/2] object-cover" />
-                            </figure>
-                            <div className="card-body p-4">
-                                <div className="flex items-start justify-between gap-2">
-                                    <h2 className="card-title text-[16px] leading-snug">{car.make} {car.model}</h2>
-                                    <span className="badge badge-outline badge-sm shrink-0">{car.category}</span>
-                                </div>
-                                <p className="text-xs opacity-70">{car.year} · {car.specs.join(" · ")}</p>
-                                <p className="text-[17px] font-semibold">{formatPrice(car.price)}</p>
-                                <div className="card-actions justify-end mt-auto">
-                                    <button type="button" className="btn btn-primary btn-sm" onClick={() => { add(car); navigate("/cart"); }}>Buy Now</button>
-                                </div>
+            <div className="container-app mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                {visible.map((car) => (
+                    <article key={car.id} className="card-app flex h-full flex-col">
+                        <div className="overflow-hidden">
+                            <img
+                                src={mediaUrl(car.image)}
+                                alt={`${car.make} ${car.model}`}
+                                className="aspect-[3/2] w-full object-cover" />
+                        </div>
+                        <div className="flex flex-1 flex-col p-5">
+                            <div className="flex items-start justify-between gap-2">
+                                <h2 className="text-[16px] font-bold leading-snug">{car.make} {car.model}</h2>
+                                <span className="badge-app shrink-0">{car.category}</span>
+                            </div>
+                            <p className="mt-1 text-[12.5px] leading-relaxed text-[#959595]">
+                                {car.year} · {car.specs.join(" · ")}
+                            </p>
+                            <p className="price mt-3 text-[17px]">{formatPrice(car.price)}</p>
+                            <div className="mt-auto pt-4">
+                                <button
+                                    type="button"
+                                    className="btn-app w-full py-2 text-[14px]"
+                                    onClick={() => { add(car); navigate("/cart"); }}>
+                                    Buy Now
+                                </button>
                             </div>
                         </div>
-                    ))
-                }
+                    </article>
+                ))}
             </div>
 
             {visible.length === 0 && (
-                <p className="w-[90%] m-auto mt-6 text-center opacity-70">
+                <p className="container-app mt-10 text-center text-[#959595]">
                     No cars match your search.
                 </p>
             )}
 
             {pageCount > 1 && (
-                <div className="container w-[90%] m-auto mt-8 mb-10 flex flex-wrap items-center justify-center gap-2">
-                    <button
-                        type="button"
-                        onClick={() => setPage(current - 1)}
-                        disabled={current === 1}
-                        className="btn btn-sm btn-outline">
+                <div className="container-app mt-12 flex flex-wrap items-center justify-center gap-2">
+                    <button type="button" onClick={() => setPage(current - 1)} disabled={current === 1} className="pager px-4">
                         Prev
                     </button>
                     {Array.from({ length: pageCount }, (_, index) => index + 1).map((number) => (
@@ -124,15 +129,11 @@ export default function Getproduct() {
                             type="button"
                             onClick={() => setPage(number)}
                             aria-current={number === current ? "page" : undefined}
-                            className={`btn btn-sm ${number === current ? "btn-primary" : "btn-outline"}`}>
+                            className={`pager ${number === current ? "pager-active" : ""}`}>
                             {number}
                         </button>
                     ))}
-                    <button
-                        type="button"
-                        onClick={() => setPage(current + 1)}
-                        disabled={current === pageCount}
-                        className="btn btn-sm btn-outline">
+                    <button type="button" onClick={() => setPage(current + 1)} disabled={current === pageCount} className="pager px-4">
                         Next
                     </button>
                 </div>
