@@ -5,7 +5,7 @@ import Appruot from "./route/Appruot";
 export default function App() {
     return (
         <>
-            <BrowserRouter>
+            <BrowserRouter basename={import.meta.env.BASE_URL}>
                 <Appruot />
 
             </BrowserRouter>
