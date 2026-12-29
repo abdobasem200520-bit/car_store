@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react"
-import { useSearchParams } from "react-router-dom"
+import { useNavigate, useSearchParams } from "react-router-dom"
+import { useCartstore } from "../store/CartStore"
 import { getCars, mediaUrl, formatPrice } from "../api"
 
 const PAGE_SIZE = 9;
@@ -7,6 +8,8 @@ const PAGE_SIZE = 9;
 export default function Getproduct() {
     const cars = getCars();
     const [searchParams] = useSearchParams();
+    const { add } = useCartstore();
+    const navigate = useNavigate();
     const [query, setQuery] = useState(searchParams.get("q") || "");
     const [category, setCategory] = useState("All");
     const [page, setPage] = useState(1);
@@ -92,7 +95,7 @@ export default function Getproduct() {
                                 <p className="text-xs opacity-70">{car.year} · {car.specs.join(" · ")}</p>
                                 <p className="text-[17px] font-semibold">{formatPrice(car.price)}</p>
                                 <div className="card-actions justify-end mt-auto">
-                                    <button className="btn btn-primary btn-sm">Buy Now</button>
+                                    <button type="button" className="btn btn-primary btn-sm" onClick={() => { add(car); navigate("/cart"); }}>Buy Now</button>
                                 </div>
                             </div>
                         </div>
