@@ -26,29 +26,31 @@ export default function Home() {
         <>
             <Appnav />
 
-            <header className="relative h-[70vh] min-h-[420px] overflow-hidden bg-black">
+            <header className="relative h-[72vh] min-h-[440px] overflow-hidden bg-[#1a1a1a]">
                 {slides.map((car, index) => (
                     <img
                         key={car.id}
                         src={mediaUrl(car.image)}
                         alt={`${car.make} ${car.model}`}
-                        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${index === slide ? "opacity-100" : "opacity-0"}`} />
+                        className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${index === slide ? "opacity-100" : "opacity-0"}`} />
                 ))}
-                <div className="absolute inset-0 bg-black/55" />
-                <div className="relative h-full w-[90%] max-w-3xl m-auto flex flex-col items-center justify-center text-center text-white">
-                    <p className="text-sm tracking-wide uppercase opacity-80">Basuniny Car</p>
-                    <h1 className="mt-2 text-[32px] sm:text-[56px] font-bold leading-tight">Find your next car</h1>
-                    <p className="mt-4 text-[15px] sm:text-[19px] opacity-90">
+                <div className="absolute inset-0 bg-gradient-to-r from-[#141414]/92 via-[#141414]/70 to-[#141414]/25" />
+                <div className="container-app relative flex h-full flex-col justify-center">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#fd6f00]">Basuniny Car</p>
+                    <h1 className="mt-3 max-w-2xl text-[34px] font-extrabold leading-[1.08] text-white sm:text-[54px]">
+                        Find your next car
+                    </h1>
+                    <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/80 sm:text-[18px]">
                         A hand-picked list of {cars.length} cars with clear specs, honest photos and a price you can read at a glance.
                     </p>
-                    <p className="mt-4 text-[13px] sm:text-sm opacity-75">
-                        Now showing: {slides[slide].make} {slides[slide].model} · {formatPrice(slides[slide].price)}
+                    <p className="mt-5 text-[13px] text-white/60">
+                        Now showing: <span className="font-semibold text-white/85">{slides[slide].make} {slides[slide].model}</span> · {formatPrice(slides[slide].price)}
                     </p>
-                    <div className="mt-6 flex flex-wrap justify-center gap-3">
-                        <Link to="/product" className="btn btn-primary">Browse cars</Link>
-                        <Link to="/profile" className="btn btn-outline border-[#e2a23c] text-[#e2a23c] hover:bg-[#e2a23c] hover:text-[#10233f] hover:border-[#e2a23c]">My profile</Link>
+                    <div className="mt-7 flex flex-wrap items-center gap-3">
+                        <Link to="/product" className="btn-app">Browse cars</Link>
+                        <Link to="/profile" className="btn-app btn-nav-outline">My profile</Link>
                     </div>
-                    <div className="mt-8 flex items-center gap-2">
+                    <div className="mt-9 flex items-center gap-2">
                         {slides.map((car, index) => (
                             <button
                                 key={car.id}
@@ -56,78 +58,97 @@ export default function Home() {
                                 onClick={() => setSlide(index)}
                                 aria-label={`Show ${car.make} ${car.model}`}
                                 aria-current={index === slide ? "true" : undefined}
-                                className={`h-2 rounded-full transition-all ${index === slide ? "w-6 bg-white" : "w-2 bg-white/50"}`} />
+                                className={`h-1.5 rounded-full transition-all ${index === slide ? "w-8 bg-[#fd6f00]" : "w-3 bg-white/40 hover:bg-white/70"}`} />
                         ))}
                     </div>
                 </div>
             </header>
 
-            <section className="w-[90%] max-w-6xl m-auto -mt-10 relative z-10">
-                <div className="grid grid-cols-3 gap-3 sm:gap-5 text-center">
-                    <div className="bg-[#10233f] text-white rounded-box py-6 shadow-xl">
-                        <p className="text-[30px] sm:text-[36px] font-bold stat-number">{cars.length}</p>
-                        <p className="text-xs sm:text-sm text-white/70 mt-1">Cars in stock</p>
+            <section className="container-app relative z-10 -mt-10">
+                <div className="grid grid-cols-3 gap-3 sm:gap-6">
+                    <div className="stat-app shadow-xl">
+                        <p className="n">{cars.length}</p>
+                        <p className="l">Cars in stock</p>
                     </div>
-                    <div className="bg-[#10233f] text-white rounded-box py-6 shadow-xl">
-                        <p className="text-[30px] sm:text-[36px] font-bold stat-number">{brands.length}</p>
-                        <p className="text-xs sm:text-sm text-white/70 mt-1">Brands</p>
+                    <div className="stat-app shadow-xl">
+                        <p className="n">{brands.length}</p>
+                        <p className="l">Brands</p>
                     </div>
-                    <div className="bg-[#10233f] text-white rounded-box py-6 shadow-xl">
-                        <p className="text-[30px] sm:text-[36px] font-bold stat-number">{categories.length}</p>
-                        <p className="text-xs sm:text-sm text-white/70 mt-1">Categories</p>
+                    <div className="stat-app shadow-xl">
+                        <p className="n">{categories.length}</p>
+                        <p className="l">Categories</p>
                     </div>
                 </div>
             </section>
 
-            <section className="w-[90%] max-w-6xl m-auto mt-16">
-                <h2 className="text-[24px] font-semibold">Shop by brand</h2>
-                <div className="mt-2 h-1 w-16 rounded bg-[#e2a23c]"></div>
-                <div className="flex flex-wrap gap-2 mt-4">
+            <section className="container-app mt-20">
+                <p className="eyebrow">Browse</p>
+                <h2 className="section-title mt-2">Shop by brand</h2>
+                <div className="rule"></div>
+                <div className="mt-6 flex flex-wrap gap-2">
                     {brands.map((brand) => (
-                        <Link
-                            key={brand}
-                            to={`/product?q=${encodeURIComponent(brand)}`}
-                            className="btn btn-sm bg-[#fdf2dd] border-[#e9d3a6] text-[#8a6320] font-medium hover:bg-[#e2a23c] hover:border-[#e2a23c] hover:text-[#10233f]">
+                        <Link key={brand} to={`/product?q=${encodeURIComponent(brand)}`} className="chip">
                             {brand}
                         </Link>
                     ))}
                 </div>
             </section>
 
-            <section className="w-[90%] max-w-6xl m-auto mt-16">
-                <div className="flex items-end justify-between gap-4">
+            <section className="container-app mt-20">
+                <div className="flex flex-wrap items-end justify-between gap-4">
                     <div>
-                        <h2 className="text-[24px] font-semibold">Top of the range</h2>
-                        <div className="mt-2 h-1 w-16 rounded bg-[#e2a23c]"></div>
+                        <p className="eyebrow">Selected</p>
+                        <h2 className="section-title mt-2">Top of the range</h2>
+                        <div className="rule"></div>
                     </div>
-                    <Link to="/product" className="link link-hover text-sm">See all cars</Link>
+                    <Link to="/product" className="text-sm font-semibold text-[#fd6f00] hover:text-[#141414]">See all cars →</Link>
                 </div>
-                <div className="grid gap-5 mt-5 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="mt-7 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     {featured.map((car) => (
-                        <Link key={car.id} to="/product" className="card bg-white border border-[#e6dfd0] border-t-4 border-t-[#e2a23c] shadow-sm hover:shadow-md transition-shadow h-full">
-                            <figure>
-                                <img src={mediaUrl(car.image)} alt={`${car.make} ${car.model}`} className="w-full aspect-[3/2] object-cover" />
-                            </figure>
-                            <div className="card-body">
-                                <h3 className="card-title">{car.make} {car.model}</h3>
-                                <p className="text-sm text-[#10233f]/60">{car.year} · {car.category}</p>
-                                <p className="text-[19px] font-bold text-[#b8791f]">{formatPrice(car.price)}</p>
+                        <Link key={car.id} to="/product" className="card-app group block">
+                            <div className="overflow-hidden">
+                                <img
+                                    src={mediaUrl(car.image)}
+                                    alt={`${car.make} ${car.model}`}
+                                    className="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+                            </div>
+                            <div className="p-5">
+                                <div className="flex items-start justify-between gap-3">
+                                    <h3 className="text-[17px] font-bold leading-snug">{car.make} {car.model}</h3>
+                                    <span className="badge-app shrink-0">{car.category}</span>
+                                </div>
+                                <p className="mt-1 text-[13px] text-[#959595]">{car.year}</p>
+                                <p className="price mt-3 text-[19px]">{formatPrice(car.price)}</p>
                             </div>
                         </Link>
                     ))}
                 </div>
             </section>
 
-            <section className="w-[90%] max-w-6xl m-auto mt-16 mb-4">
-                <h2 className="text-[24px] font-semibold">Why buy from Basuniny</h2>
-                <div className="mt-2 h-1 w-16 rounded bg-[#e2a23c]"></div>
-                <div className="grid gap-4 mt-5 grid-cols-1 sm:grid-cols-3">
+            <section className="container-app mt-20">
+                <p className="eyebrow">Why us</p>
+                <h2 className="section-title mt-2">Why buy from Basuniny</h2>
+                <div className="rule"></div>
+                <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-3">
                     {features.map((item) => (
-                        <div key={item.title} className="bg-white rounded-box p-6 border border-[#e6dfd0] shadow-sm">
-                            <h3 className="text-[18px] font-semibold">{item.title}</h3>
-                            <p className="mt-2 text-sm opacity-80">{item.text}</p>
+                        <div key={item.title} className="card-app p-6">
+                            <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[#2a2a2a] text-[#fd6f00]">
+                                <span className="text-[18px] font-extrabold">✓</span>
+                            </div>
+                            <h3 className="text-[17px] font-bold">{item.title}</h3>
+                            <p className="mt-2 text-sm leading-relaxed text-[#959595]">{item.text}</p>
                         </div>
                     ))}
+                </div>
+            </section>
+
+            <section className="container-app mt-20">
+                <div className="rounded-2xl bg-[#1a1a1a] px-6 py-12 text-center sm:px-12">
+                    <h2 className="text-[26px] font-extrabold text-white sm:text-[32px]">Ready to pick one?</h2>
+                    <p className="mx-auto mt-3 max-w-lg text-sm text-white/70 sm:text-base">
+                        Browse all {cars.length} cars, filter by category and place a demo order in a couple of minutes.
+                    </p>
+                    <Link to="/product" className="btn-app mt-7">Open the catalogue</Link>
                 </div>
             </section>
         </>
