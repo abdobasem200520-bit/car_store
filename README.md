@@ -16,7 +16,19 @@ on static data and does not call it**.
 - Pagination, 9 cars per page.
 - Home page with a hero, stock stats, brand shortcuts, a top-of-the-range row
   and a "why buy from us" section.
-- Profile page (`/profile`).
+- Accounts: register, log in, log out. Passwords are salted and hashed with
+  SHA-256 in the browser and nothing leaves the device.
+- Cart and checkout: Buy Now adds a car to the cart, Place order creates a demo
+  order and shows it on the profile page.
+- Profile page (`/profile`) with the signed-in account, its orders and spend.
+
+### About accounts and orders
+
+There is no backend in the live demo, so accounts, sessions, the cart and orders
+are stored in the browser's `localStorage` on the device you use. They are real
+for that browser: the profile shows the account you registered, not a placeholder.
+Nothing is sent anywhere and no payment is taken. Data stays on that device and
+is lost if you clear site data.
 
 ## How it works
 
