@@ -16,13 +16,13 @@ export default function Appnav() {
     return (
         <>
             <div className="container w-full  bg-[#C5A059]   ">
-                <div className="flex items-center  justify-between w-[90%] m-auto p-5 text-white">
+                <div className="flex flex-wrap items-center justify-between gap-3 w-[90%] m-auto p-5 text-white">
                     <div className="left flex items-center gap-10">
-                        <h1 className="text-[25px]  uppercase">Basuniny Car</h1>
-                        <div className="lin flex items-center gap-5">
+                        <h1 className="text-[20px] sm:text-[25px] uppercase">Basuniny Car</h1>
+                        <div className="lin flex flex-wrap items-center gap-3 sm:gap-5">
                             {
                                 link.map((item) => (
-                                    <Link key={item.link} to={item.link} className={`text-white p-2 text-[20px] rounded-lg ${location.pathname === item.link ? "bg-[#454545]" : "bg-[#C5A059]"}`}> {item.titel}</Link>
+                                    <Link key={item.link} to={item.link} className={`text-white p-2 text-[16px] sm:text-[20px] rounded-lg ${location.pathname === item.link ? "bg-[#454545]" : "bg-[#C5A059]"}`}> {item.titel}</Link>
                                 ))
                             }
                         </div>
