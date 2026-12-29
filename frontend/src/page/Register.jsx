@@ -1,43 +1,18 @@
-import { Field, Form, Formik } from "formik";
 import Appnav from "../component/Appnav";
-import axios from "axios";
-import { useNavigate } from "react-router-dom";
-
 
 export default function Register() {
-    const navgite = useNavigate()
-    const getdata = async (value) => {
-        try {
-            const reso = await axios.post("http://localhost:1337/api/auth/local/register", value)
-            navgite("/login")
-            console.log(reso)
-        } catch (error) {
-            console.log(error.response?.data)
-
-        }
-    }
     return (
         <>
             <Appnav />
-            <Formik initialValues={{ email: "", username: "", password: "" }} onSubmit={(value) => { getdata(value) }}>
-                <Form>
-                    <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4 m-auto">
-                        <legend className="fieldset-legend">Login</legend>
-
-                        <label className="label">user name</label>
-                        <Field type="text" className="input" placeholder="user name" name="username" />
-
-                        <label className="label">Email</label>
-                        <Field type="email" className="input" placeholder="Email" name="email" />
-
-                        <label className="label">Password</label>
-                        <Field type="password" className="input" placeholder="Password" name="password" />
-
-                        <button className="btn btn-neutral mt-4" type="submit">register</button>
-                    </fieldset>
-
-                </Form>
-            </Formik>
+            <div className="container w-[90%] m-auto mt-8">
+                <div className="bg-base-200 border-base-300 rounded-box w-full max-w-md border p-6 m-auto">
+                    <h2 className="text-[22px] mb-2">Register</h2>
+                    <p className="opacity-80">
+                        This live demo runs on static data, so accounts and sign-up are switched off.
+                        The full project with the Strapi backend lives on GitHub.
+                    </p>
+                </div>
+            </div>
         </>
-    )
+    );
 }
