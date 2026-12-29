@@ -4,6 +4,7 @@ import Product from "../page/Product";
 import Login from "../page/Login";
 import Register from "../page/Register";
 import Profile from "../page/Profile";
+import Cart from "../page/Cart";
 
 
 
@@ -18,6 +19,7 @@ export default function Appruot() {
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
                 <Route path="/profile" element={<Profile />} />
+                <Route path="/cart" element={<Cart />} />
             </Routes>
 
 
