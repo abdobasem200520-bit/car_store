@@ -26,22 +26,23 @@ export default function Cart() {
         return (
             <>
                 <Appnav />
-                <div className="w-[90%] max-w-xl m-auto mt-12 mb-16 text-center">
-                    <div className="card bg-base-100 shadow-sm">
-                        <div className="card-body">
-                            <h1 className="text-[24px] font-semibold">Order placed</h1>
-                            <p className="opacity-80 mt-2">
-                                Order <span className="font-semibold">{order.id}</span> for {formatPrice(order.total)}.
+                <div className="container-app max-w-xl py-16 text-center">
+                    <div className="card-app">
+                        <div className="p-8">
+                            <p className="eyebrow">Done</p>
+                            <h1 className="section-title mt-2">Order placed</h1>
+                            <p className="mt-3 text-[#959595]">
+                                Order <span className="font-bold text-[#141414]">{order.id}</span> for {formatPrice(order.total)}.
                             </p>
-                            <p className="text-sm opacity-70 mt-1">
+                            <p className="mt-1 text-sm text-[#959595]">
                                 {order.items.map((item) => `${item.make} ${item.model}`).join(", ")}
                             </p>
-                            <p className="text-sm opacity-60 mt-3">
+                            <p className="mt-4 text-xs text-[#959595]">
                                 A demo order saved to your account. No payment was taken.
                             </p>
-                            <div className="card-actions justify-center mt-6 gap-3">
-                                <Link to="/profile" className="btn btn-primary">View profile</Link>
-                                <Link to="/product" className="btn btn-outline">Keep browsing</Link>
+                            <div className="mt-7 flex justify-center gap-3">
+                                <Link to="/profile" className="btn-app">View profile</Link>
+                                <Link to="/product" className="btn-app btn-outline-app">Keep browsing</Link>
                             </div>
                         </div>
                     </div>
@@ -53,41 +54,43 @@ export default function Cart() {
     return (
         <>
             <Appnav />
-            <div className="w-[90%] max-w-2xl m-auto mt-10 mb-16">
-                <h1 className="text-[26px] font-semibold">Your cart</h1>
+            <div className="container-app max-w-3xl py-14">
+                <p className="eyebrow">Checkout</p>
+                <h1 className="section-title mt-2">Your cart</h1>
+                <div className="rule"></div>
 
                 {items.length === 0 ? (
                     <>
-                        <p className="mt-3 opacity-70">Your cart is empty.</p>
-                        <Link to="/product" className="btn btn-primary btn-sm mt-5">Browse cars</Link>
+                        <p className="mt-6 text-[#959595]">Your cart is empty.</p>
+                        <Link to="/product" className="btn-app mt-6">Browse cars</Link>
                     </>
                 ) : (
                     <>
-                        <ul className="mt-5 divide-y">
+                        <ul className="mt-8 divide-y divide-[#2a2a2a]">
                             {items.map((item) => (
-                                <li key={item.id} className="py-3 flex items-center gap-4">
-                                    <img src={mediaUrl(item.image)} alt={`${item.make} ${item.model}`} className="w-24 h-16 object-cover rounded" />
+                                <li key={item.id} className="flex items-center gap-4 py-4">
+                                    <img src={mediaUrl(item.image)} alt={`${item.make} ${item.model}`} className="h-16 w-24 rounded-lg object-cover" />
                                     <div className="flex-1">
                                         <p className="font-medium">{item.make} {item.model}</p>
-                                        <p className="text-sm opacity-70">{item.year}</p>
+                                        <p className="text-sm text-[#959595]">{item.year}</p>
                                     </div>
-                                    <p className="font-semibold">{formatPrice(item.price)}</p>
-                                    <button type="button" className="btn btn-ghost btn-xs" onClick={() => remove(item.id)}>Remove</button>
+                                    <p className="price">{formatPrice(item.price)}</p>
+                                    <button type="button" className="text-xs font-semibold text-[#fd6f00] hover:text-[#141414]" onClick={() => remove(item.id)}>Remove</button>
                                 </li>
                             ))}
                         </ul>
 
-                        <div className="flex items-center justify-between mt-6 border-t pt-4">
-                            <p className="text-[18px]">Total</p>
-                            <p className="text-[20px] font-semibold">{formatPrice(total())}</p>
+                        <div className="mt-6 flex items-center justify-between border-t border-[#2a2a2a] pt-5">
+                            <p className="text-[16px] font-semibold text-[#959595]">Total</p>
+                            <p className="price text-[24px]">{formatPrice(total())}</p>
                         </div>
 
-                        <div className="flex flex-wrap items-center justify-end gap-3 mt-5">
-                            <button type="button" className="btn btn-ghost btn-sm" onClick={clear}>Clear cart</button>
-                            <button type="button" className="btn btn-primary" onClick={checkout}>Place order</button>
+                        <div className="mt-6 flex flex-wrap items-center justify-end gap-3">
+                            <button type="button" className="text-sm font-semibold text-[#959595] hover:text-[#141414]" onClick={clear}>Clear cart</button>
+                            <button type="button" className="btn-app" onClick={checkout}>Place order</button>
                         </div>
                         {!isAuth && (
-                            <p className="text-sm opacity-70 mt-3 text-right">
+                            <p className="mt-3 text-right text-sm text-[#959595]">
                                 You will be asked to sign in before the order is placed.
                             </p>
                         )}
