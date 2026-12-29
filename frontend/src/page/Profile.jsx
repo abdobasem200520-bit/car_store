@@ -14,12 +14,13 @@ export default function Profile() {
         return (
             <>
                 <Appnav />
-                <div className="w-[90%] max-w-md m-auto mt-12 mb-16 text-center">
-                    <h1 className="text-[24px] font-semibold">You are not signed in</h1>
-                    <p className="mt-2 opacity-70">Sign in to see your account and your orders.</p>
-                    <div className="mt-6 flex justify-center gap-3">
-                        <Link to="/login" className="btn btn-primary">Login</Link>
-                        <Link to="/register" className="btn btn-outline">Create account</Link>
+                <div className="container-app max-w-md py-20 text-center">
+                    <p className="eyebrow">Account</p>
+                    <h1 className="section-title mt-2">You are not signed in</h1>
+                    <p className="mt-3 text-[#959595]">Sign in to see your account and your orders.</p>
+                    <div className="mt-7 flex justify-center gap-3">
+                        <Link to="/login" className="btn-app">Login</Link>
+                        <Link to="/register" className="btn-app btn-outline-app">Create account</Link>
                     </div>
                 </div>
             </>
@@ -33,9 +34,11 @@ export default function Profile() {
     return (
         <>
             <Appnav />
-            <div className="w-[90%] max-w-2xl m-auto mt-10 mb-16">
-                <div className="card bg-base-100 shadow-sm">
-                    <div className="card-body">
+            <div className="container-app max-w-3xl py-14">
+                <p className="eyebrow">Account</p>
+                <h1 className="section-title mt-2 mb-6">Your profile</h1>
+                <div className="card-app">
+                    <div className="p-7">
                         <div className="flex items-center gap-4">
                             <div className="avatar avatar-placeholder">
                                 <div className="w-16 rounded-full bg-[#C5A059] text-white">
@@ -43,60 +46,60 @@ export default function Profile() {
                                 </div>
                             </div>
                             <div>
-                                <h1 className="text-[24px] font-semibold">{user.name}</h1>
-                                <p className="text-sm opacity-70">{user.email}</p>
+                                <p className="text-[22px] font-bold">{user.name}</p>
+                                <p className="text-sm text-[#959595]">{user.email}</p>
                             </div>
                         </div>
 
-                        <div className="divider"></div>
+                        <div className="my-6 h-px bg-[#2a2a2a]"></div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center">
-                            <div className="bg-base-200 rounded-box py-4">
-                                <p className="text-[20px] font-semibold">{orders.length}</p>
-                                <p className="text-xs opacity-70">Orders</p>
+                        <div className="grid grid-cols-3 gap-3">
+                            <div className="stat-app py-5">
+                                <p className="n text-[24px]">{orders.length}</p>
+                                <p className="l">Orders</p>
                             </div>
-                            <div className="bg-base-200 rounded-box py-4">
-                                <p className="text-[20px] font-semibold">{count()}</p>
-                                <p className="text-xs opacity-70">In cart</p>
+                            <div className="stat-app py-5">
+                                <p className="n text-[24px]">{count()}</p>
+                                <p className="l">In cart</p>
                             </div>
-                            <div className="bg-base-200 rounded-box py-4">
-                                <p className="text-[20px] font-semibold">{formatPrice(orders.reduce((sum, order) => sum + order.total, 0))}</p>
-                                <p className="text-xs opacity-70">Spent</p>
+                            <div className="stat-app py-5">
+                                <p className="n text-[20px]">{formatPrice(orders.reduce((sum, order) => sum + order.total, 0))}</p>
+                                <p className="l">Spent</p>
                             </div>
                         </div>
 
-                        <div className="mt-4 text-sm opacity-80">
-                            <p><span className="opacity-60">Member since:</span> {memberSince}</p>
+                        <div className="mt-6 text-sm text-[#959595]">
+                            <p><span className="font-semibold text-[#141414]">Member since:</span> {memberSince}</p>
                         </div>
 
-                        <h2 className="text-[18px] font-semibold mt-6">Your orders</h2>
+                        <h2 className="mt-8 text-[18px] font-bold">Your orders</h2>
                         {orders.length === 0 ? (
-                            <p className="text-sm opacity-70 mt-1">No orders yet.</p>
+                            <p className="mt-1 text-sm text-[#959595]">No orders yet.</p>
                         ) : (
-                            <ul className="mt-2 divide-y">
+                            <ul className="mt-2 divide-y divide-[#2a2a2a]">
                                 {orders.map((order) => (
                                     <li key={order.id} className="py-3 flex items-start justify-between gap-3">
                                         <div>
                                             <p className="font-medium">Order {order.id}</p>
-                                            <p className="text-sm opacity-70">
+                                            <p className="text-sm text-[#959595]">
                                                 {order.items.map((item) => `${item.make} ${item.model}`).join(", ")}
                                             </p>
-                                            <p className="text-xs opacity-60">{new Date(order.createdAt).toLocaleString("en-GB")}</p>
+                                            <p className="text-xs text-[#959595]">{new Date(order.createdAt).toLocaleString("en-GB")}</p>
                                         </div>
-                                        <p className="font-semibold whitespace-nowrap">{formatPrice(order.total)}</p>
+                                        <p className="price whitespace-nowrap">{formatPrice(order.total)}</p>
                                     </li>
                                 ))}
                             </ul>
                         )}
 
-                        <div className="card-actions justify-between mt-6">
+                        <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
                             <button
                                 type="button"
-                                className="btn btn-outline btn-sm"
+                                className="btn-app btn-outline-app px-4 py-2 text-sm"
                                 onClick={() => { logout(); navigate("/"); }}>
                                 Log out
                             </button>
-                            <Link to="/product" className="btn btn-primary btn-sm">Browse cars</Link>
+                            <Link to="/product" className="btn-app px-4 py-2 text-sm">Browse cars</Link>
                         </div>
                     </div>
                 </div>
