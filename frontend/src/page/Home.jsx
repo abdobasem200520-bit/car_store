@@ -37,7 +37,7 @@ export default function Home() {
                 <div className="absolute inset-0 bg-gradient-to-r from-[#141414]/92 via-[#141414]/70 to-[#141414]/25" />
                 <div className="container-app relative flex h-full flex-col justify-center">
                     <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#fd6f00]">Basuniny Car</p>
-                    <h1 className="mt-3 max-w-2xl text-[34px] font-extrabold leading-[1.08] text-white sm:text-[54px]">
+                    <h1 className="hero-title mt-3 max-w-2xl text-[34px] font-extrabold leading-[1.08] sm:text-[54px]">
                         Find your next car
                     </h1>
                     <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/80 sm:text-[18px]">
@@ -132,7 +132,7 @@ export default function Home() {
                 <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-3">
                     {features.map((item) => (
                         <div key={item.title} className="card-app p-6">
-                            <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[#2a2a2a] text-[#fd6f00]">
+                            <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[#262626] text-[#fd6f00]">
                                 <span className="text-[18px] font-extrabold">✓</span>
                             </div>
                             <h3 className="text-[17px] font-bold">{item.title}</h3>
